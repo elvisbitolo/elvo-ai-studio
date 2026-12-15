@@ -68,9 +68,16 @@ export default function Studio() {
       const spaceId = process.env.NEXT_PUBLIC_HF_SPACE_ID;
       if (!spaceId) throw new Error('NEXT_PUBLIC_HF_SPACE_ID is not configured.');
       const client = await Client.connect(spaceId);
-      const job = client.submit('/generate', [prompt.trim(), seconds, aspect, data.generation.id, data.ticket]);
+      const submission = client.submit('/generate', [prompt.trim(), seconds, aspect, data.generation.id, data.ticket]);
       setMessage('Your video is queued. You can leave this tab open while the GPU works.');
-      job.then(() => loadGenerations()).catch(error => setMessage(error.message || 'The GPU job could not be completed.'));
+      (async () => {
+        for await (const event of submission) {
+          if (event?.type === 'status' && event.stage === 'error') {
+            throw new Error(event.message || 'The GPU job could not be completed.');
+          }
+        }
+        await loadGenerations();
+      })().catch(error => setMessage(error.message || 'The GPU job could not be completed.'));
       await loadGenerations();
     } catch (error) {
       setMessage(error.message || 'Something went wrong.');

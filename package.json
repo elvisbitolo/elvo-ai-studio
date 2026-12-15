@@ -9,15 +9,15 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@gradio/client": "1.16.0",
+    "@gradio/client": "2.9.0",
     "@supabase/ssr": "0.7.0",
     "@supabase/supabase-js": "2.57.4",
-    "next": "15.5.7",
+    "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1"
   },
   "devDependencies": {
     "eslint": "9.35.0",
-    "eslint-config-next": "15.5.7"
+    "eslint-config-next": "15.5.29"
   }
 }
